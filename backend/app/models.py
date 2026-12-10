@@ -14,6 +14,7 @@ class UserBase(SQLModel):
     email: EmailStr = Field(unique=True, index=True, max_length=255)
     is_active: bool = True
     is_superuser: bool = False
+    is_archived: bool = False
     full_name: str | None = Field(default=None, max_length=255)
 
 
@@ -91,7 +92,7 @@ class Item(ItemBase, table=True):
         foreign_key="user.id", nullable=False, ondelete="CASCADE"
     )
     owner: User | None = Relationship(back_populates="items")
-
+    is_archived: bool = Field(default=False)
 
 # Properties to return via API, id is always required
 class ItemPublic(ItemBase):
